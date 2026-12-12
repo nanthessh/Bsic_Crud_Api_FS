@@ -1,3 +1,6 @@
+
+CREATE DATABASE Product
+GO
 -- ============================================================
 -- USERS TABLE
 -- ============================================================
@@ -105,6 +108,7 @@ BEGIN
            @Email AS Email, @PhoneNumber AS PhoneNumber, @Address AS Address;
 END
 GO
+
 
 -- Update
 CREATE PROCEDURE sp_UpdatePerson

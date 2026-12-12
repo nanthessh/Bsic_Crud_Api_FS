@@ -1,0 +1,26 @@
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" routerLink="/persons">BasicCrud App</a>
+
+    @if (auth.isLoggedIn()) {
+      <nav class="nav-links">
+        <a routerLink="/persons" routerLinkActive="active">Persons</a>
+        @if (auth.isAdmin()) {
+          <a routerLink="/users" routerLinkActive="active">Users</a>
+        }
+      </nav>
+
+      <div class="nav-user">
+        <span>{{ auth.userName() }}</span>
+        <span class="badge" [class.badge-admin]="auth.isAdmin()" [class.badge-user]="!auth.isAdmin()">
+          {{ auth.userRole() }}
+        </span>
+        <button class="btn btn-secondary btn-sm" (click)="auth.logout()">Logout</button>
+      </div>
+    }
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
